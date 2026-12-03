@@ -1030,4 +1030,15 @@
     </queues>
   </batch_system>
 
+  <batch_system MACH="fran" type="slurm">
+    <directives>
+      <directive> --ntasks=$SHELL{echo $(( $(./xmlquery --value MAX_TASKS_PER_NODE) * $(./xmlquery --value NUM_NODES) ))}</directive>
+    </directives>
+    <queues>
+      <queue walltimemax="00:59:00" nodemin="1" nodemax="512" strict="true" default="true">debug</queue>
+      <queue walltimemax="04:00:00" nodemin="1" nodemax="512" strict="true">standard</queue>
+      <queue default="true" walltimemax="12:00:00" jobmin="1" jobmax="1">transfer</queue>
+    </queues>
+  </batch_system>
+
 </config_batch>

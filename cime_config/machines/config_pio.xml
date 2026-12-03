@@ -284,6 +284,7 @@
       <value mach="blueback">netcdf</value>
       <value mach="narwhal">netcdf</value>
       <value mach="warhawk">netcdf</value>
+      <value mach="fran">netcdf</value>
     </values>
   </entry>
 

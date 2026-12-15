@@ -1031,7 +1031,10 @@
   </batch_system>
 
   <batch_system MACH="fran" type="slurm">
-    <directives>
+    <directives queue="debug">
+      <directive> --ntasks=$SHELL{echo $(( $(./xmlquery --value MAX_TASKS_PER_NODE) * $(./xmlquery --value NUM_NODES) ))}</directive>
+    </directives>
+    <directives queue="standard">
       <directive> --ntasks=$SHELL{echo $(( $(./xmlquery --value MAX_TASKS_PER_NODE) * $(./xmlquery --value NUM_NODES) ))}</directive>
     </directives>
     <queues>
